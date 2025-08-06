@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; }
+    .dashboard-container { max-width: 600px; margin: 60px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h1 { text-align: center; margin-bottom: 20px; }
+    .test-results { margin-top: 30px; }
+    .test-results h2 { margin-bottom: 10px; }
+    .test-list { list-style: none; padding: 0; }
+    .test-list li { margin-bottom: 8px; }
+    .pass { color: green; }
+    .fail { color: red; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <h1>Welcome to the Dashboard!</h1>
+    <div class="test-results">
+      <h2>Latest Test Results</h2>
+      <ul class="test-list" id="testList">
+        <li>Loading test results...</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    fetch('/test-results')
+      .then(res => res.json())
+      .then(results => {
+        const testList = document.getElementById('testList');
+        testList.innerHTML = '';
+        results.forEach(test => {
+          const li = document.createElement('li');
+          li.textContent = `${test.name}: ${test.status}`;
+          li.className = test.status === 'PASS' ? 'pass' : 'fail';
+          testList.appendChild(li);
+        });
+      })
+      .catch(() => {
+        document.getElementById('testList').innerHTML = '<li class="fail">Could not load test results.</li>';
+      });
+  </script>
+</body>
+</html>
